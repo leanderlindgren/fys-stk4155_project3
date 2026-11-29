@@ -1,5 +1,4 @@
 import matplotlib.pyplot as plt
-from scipy.stats import t
 import numpy as np
 
 epochs = np.arange(1, 1001)
