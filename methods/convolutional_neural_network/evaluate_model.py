@@ -95,13 +95,6 @@ with open("history_full.txt", "w") as outfile:
 
 np.savez("history_full.npz", epochs=epochs, losses=losses, accs=accs, cms=cms)
 
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=69)
-
-Xtr = torch.tensor(X_train.reshape(-1, 1, 3, 3).astype("float32")).cuda()
-Ytr = torch.tensor(y_train+1).type(torch.long).cuda()
-Xte = torch.tensor(X_test.reshape(-1, 1, 3, 3).astype("float32")).cuda()
-Yte = torch.tensor(y_test+1).type(torch.long).cuda()
-
 best_loss = []
 best_acc = []
 
@@ -110,6 +103,13 @@ accs = np.empty((n_runs, epochs))
 cms = np.empty((n_runs, epochs, 3, 3))
 
 for l in range(50):
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=69+l)
+
+    Xtr = torch.tensor(X_train.reshape(-1, 1, 3, 3).astype("float32")).cuda()
+    Ytr = torch.tensor(y_train+1).type(torch.long).cuda()
+    Xte = torch.tensor(X_test.reshape(-1, 1, 3, 3).astype("float32")).cuda()
+    Yte = torch.tensor(y_test+1).type(torch.long).cuda()
+
     trunk = [MaskedConvolutionLayer()]
     head = [nn.Flatten(), nn.Linear(17, 20), nn.Sigmoid(), nn.Linear(20, 20), nn.Sigmoid(), nn.Linear(20, 3)]
     net = nn.Sequential(*(trunk + head)).cuda()
