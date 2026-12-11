@@ -9,6 +9,7 @@ C_CNN = "#0011FF"
 C_NN = "#025A00"
 C_NN_L = "#FF4800"
 C_LOGREG = "#EE8700"
+alpha="30"
 
 def forward(x):
     return -np.log(1 - x + tol)
@@ -28,28 +29,28 @@ accs = data["accs"]
 
 ax.plot(epochs, accs.mean(axis=0), label=f"Logistic Regression", c=C_LOGREG)
 low, high = confint(accs)
-ax.fill_between(epochs, low, high, color=C_LOGREG + "55")
+ax.fill_between(epochs, low, high, color=C_LOGREG + alpha)
 
 data = np.load("neural_network/history_full.npz")
 accs = data["accs"]
 
 ax.plot(epochs, accs.mean(axis=0), label=f"Neural Network", c=C_NN)
 low, high = confint(accs)
-ax.fill_between(epochs, low, high, color=C_NN + "55")
+ax.fill_between(epochs, low, high, color=C_NN + alpha)
 
 data = np.load("neural_network/history_large_full.npz")
 accs = data["accs"]
 
 ax.plot(epochs, accs.mean(axis=0), label=f"Large Neural Network", c=C_NN_L)
 low, high = confint(accs)
-ax.fill_between(epochs, low, high, color=C_NN_L + "55")
+ax.fill_between(epochs, low, high, color=C_NN_L + alpha)
 
 data = np.load("convolutional_neural_network/history_full.npz")
 accs = data["accs"]
 
 ax.plot(epochs, accs.mean(axis=0), label=f"Convolutional Neural Network", c=C_CNN)
 low, high = confint(accs)
-ax.fill_between(epochs, low, high, color=C_CNN + "55")
+ax.fill_between(epochs, low, high, color=C_CNN + alpha)
 
 ax.set_xlabel("Epoch")
 ax.set_ylabel("Accuracy")
@@ -64,28 +65,28 @@ accs = data["accs"]
 
 ax.plot(epochs, accs.mean(axis=0), label=f"Logistic Regression", c=C_LOGREG)
 low, high = confint(accs)
-ax.fill_between(epochs, low, high, color=C_LOGREG + "55")
+ax.fill_between(epochs, low, high, color=C_LOGREG + alpha)
 
 data = np.load("neural_network/history_split.npz")
 accs = data["accs"]
 
 ax.plot(epochs, accs.mean(axis=0), label=f"Neural Network", c=C_NN)
 low, high = confint(accs)
-ax.fill_between(epochs, low, high, color=C_NN + "55")
+ax.fill_between(epochs, low, high, color=C_NN + alpha)
 
 data = np.load("neural_network/history_large_split.npz")
 accs = data["accs"]
 
 ax.plot(epochs, accs.mean(axis=0), label=f"Large Neural Network", c=C_NN_L)
 low, high = confint(accs)
-ax.fill_between(epochs, low, high, color=C_NN_L + "55")
+ax.fill_between(epochs, low, high, color=C_NN_L + alpha)
 
 data = np.load("convolutional_neural_network/history_split.npz")
 accs = data["accs"]
 
 ax.plot(epochs, accs.mean(axis=0), label=f"Convolutional Neural Network", c=C_CNN)
 low, high = confint(accs)
-ax.fill_between(epochs, low, high, color=C_CNN + "55")
+ax.fill_between(epochs, low, high, color=C_CNN + alpha)
 
 ax.set_xlabel("Epoch")
 ax.set_ylabel("Accuracy")
