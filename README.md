@@ -18,14 +18,14 @@ These files were run using CUDA, and have not been tested and can not be expecte
 
 Files with code for $\ell^1$ parameter selection:
 
-``
+```
 /models/convolutional_neural_network/find_graded_l1_penalty.py
 /models/convolutional_neural_network/find_ungraded_l1_penalty.py
 /models/logistic_regression/find_graded_l1_penalty.py
 /models/logistic_regression/find_ungraded_l1_penalty.py
 /models/neural_network/find_graded_l1_penalty.py
 /models/neural_network/find_ungraded_l1_penalty.py
-``
+```
 
 Files with code for model evaluation:
 
