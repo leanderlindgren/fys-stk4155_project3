@@ -11,12 +11,6 @@ C_NN_L = "#FF4800"
 C_LOGREG = "#EE8700"
 alpha="30"
 
-def forward(x):
-    return -np.log(1 - x + tol)
-
-def inverse(x):
-    return 1 + tol - np.exp(-x)
-
 def confint(x):
     SE = x.std(axis=0)
     x_mean = x.mean(axis=0)
