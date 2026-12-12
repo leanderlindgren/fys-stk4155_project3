@@ -16,6 +16,19 @@ These Python scripts were used for training the models and obtaining results, wh
 
 These files were run using CUDA, and have not been tested and can not be expected to work without CUDA.
 
+Files with code for $\ell^1$ parameter selection:
+
+``
+/models/convolutional_neural_network/find_graded_l1_penalty.py
+/models/convolutional_neural_network/find_ungraded_l1_penalty.py
+/models/logistic_regression/find_graded_l1_penalty.py
+/models/logistic_regression/find_ungraded_l1_penalty.py
+/models/neural_network/find_graded_l1_penalty.py
+/models/neural_network/find_ungraded_l1_penalty.py
+``
+
+Files with code for model evaluation:
+
 ```
 /models/convolutional_neural_network/evaluate_model.py
 /models/logistic_regression/evaluate_model.py
@@ -30,6 +43,7 @@ These Python scripts were used for plotting results, with the plots being writte
 ```
 /models/plot_cm.py
 /models/plot_curves.py
+/models/plot_penalty_curves.py
 /models/plot_whiskers.py
 ```
 
