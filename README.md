@@ -19,21 +19,21 @@ These files were run using CUDA, and have not been tested and can not be expecte
 Files with code for $\ell^1$ parameter selection:
 
 ```
-/models/convolutional_neural_network/find_graded_l1_penalty.py
-/models/convolutional_neural_network/find_ungraded_l1_penalty.py
-/models/logistic_regression/find_graded_l1_penalty.py
-/models/logistic_regression/find_ungraded_l1_penalty.py
-/models/neural_network/find_graded_l1_penalty.py
-/models/neural_network/find_ungraded_l1_penalty.py
+/methods/convolutional_neural_network/find_graded_l1_penalty.py
+/methods/convolutional_neural_network/find_ungraded_l1_penalty.py
+/methods/logistic_regression/find_graded_l1_penalty.py
+/methods/logistic_regression/find_ungraded_l1_penalty.py
+/methods/neural_network/find_graded_l1_penalty.py
+/methods/neural_network/find_ungraded_l1_penalty.py
 ```
 
 Files with code for model evaluation:
 
 ```
-/models/convolutional_neural_network/evaluate_model.py
-/models/logistic_regression/evaluate_model.py
-/models/neural_network/evaluate_model_large.py
-/models/neural_network/evaluate_model.py
+/methods/convolutional_neural_network/evaluate_model.py
+/methods/logistic_regression/evaluate_model.py
+/methods/neural_network/evaluate_model_large.py
+/methods/neural_network/evaluate_model.py
 ```
 
 ### Plotting results
@@ -41,10 +41,10 @@ Files with code for model evaluation:
 These Python scripts were used for plotting results, with the plots being written to ``/results``.
 
 ```
-/models/plot_cm.py
-/models/plot_curves.py
-/models/plot_penalty_curves.py
-/models/plot_whiskers.py
+/methods/plot_cm.py
+/methods/plot_curves.py
+/methods/plot_penalty_curves.py
+/methods/plot_whiskers.py
 ```
 
 ## Built with
